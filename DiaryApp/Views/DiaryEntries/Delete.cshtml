@@ -1,0 +1,80 @@
+﻿@model DiaryApp.Models.DiaryEntry
+
+@{
+    ViewData["Title"] = "Delete Entry";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="diary-header">
+                <h2 class="text-white p-3 mb-0" style="background-color: #d9534f;">
+                    Delete Diary Entry
+                </h2>
+            </div>
+
+            <div class="diary-content p-4" style="background-color: #f5deb3; min-height: 500px;">
+                <div class="row justify-content-center">
+                    <div class="col-md-8">
+                        <form asp-action="Delete" method="post">
+                            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                            <div class="mb-3">
+                                <label asp-for="Title" class="form-label fw-bold">Title</label>
+                                <input asp-for="Title" class="form-control" placeholder="Enter diary entry title" />
+                                <span asp-validation-for="Title" class="text-danger"></span>
+                            </div>
+
+                            <div class="mb-3">
+                                <label asp-for="Content" class="form-label fw-bold">Content</label>
+                                <textarea asp-for="Content" class="form-control" rows="10" placeholder="Write your diary entry here..."></textarea>
+                                <span asp-validation-for="Content" class="text-danger"></span>
+                            </div>
+
+                            <div class="mb-3">
+                                <label asp-for="DateCreated" class="form-label fw-bold">Date</label>
+                                <input asp-for="DateCreated" type="date" class="form-control" />
+                                <span asp-validation-for="DateCreated" class="text-danger"></span>
+                            </div>
+
+                            <div class="mt-4">
+                                <button type="submit" class="btn btn-danger me-2">Delete Entry</button>
+                                <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
+
+<style>
+    body {
+        background-color: #ffe6e6;
+    }
+
+    .btn-danger {
+        background-color: #d9534f;
+        border: none;
+    }
+
+        .btn-danger:hover {
+            background-color: #c9302c;
+        }
+
+    .form-control {
+        border: 2px solid #ddd;
+    }
+
+        .form-control:focus {
+            border-color: #d9534f;
+            box-shadow: 0 0 0 0.2rem rgba(217, 83, 79, 0.25);
+        }
+</style>
